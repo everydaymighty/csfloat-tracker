@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Float Pattern Viewer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand">FLOAT<span class="brand-accent">SCAN</span></span>
+      <span class="brand-sub" id="brandSub">density &amp; pattern viewer</span>
+    </div>
+    <div class="topbar-right" id="connectionStatus">checking server…</div>
+  </header>
+
+  <!-- PAGE ONE: Collection grid -->
+  <main id="pageCollections" class="page">
+    <div class="page-inner">
+      <div class="page-header">
+        <h1>Collections</h1>
+        <span class="page-note">Ordered by release sequence (oldest → newest data point, see note)</span>
+      </div>
+      <div id="collectionGrid" class="collection-grid">
+        <p class="empty-state">Loading collections…</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- PAGE TWO: Density / scarcity engine for a single collection -->
+  <main id="pageDensity" class="page hidden">
+    <div class="page-inner">
+      <button id="backToCollections" class="back-btn">← Back to collections</button>
+      <h1 id="collectionTitle">Collection</h1>
+
+      <section class="skin-picker">
+        <h2>Skins in this collection</h2>
+        <div id="skinPicker" class="skin-pill-row"></div>
+      </section>
+
+      <section id="densityModule" class="density-module hidden">
+        <h2 id="densitySkinName"></h2>
+
+        <!-- Zone 1: Probability distribution bar -->
+        <div class="distribution-bar" id="distributionBar"></div>
+        <div class="distribution-legend" id="distributionLegend"></div>
+
+        <div class="stattrak-toggle-row">
+          <label class="switch">
+            <input type="checkbox" id="stattrakToggle" />
+            <span>StatTrak™ view (pulse high-scarcity brackets)</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="scarcitySortToggle" />
+            <span>Sort by Distribution Scarcity</span>
+          </label>
+        </div>
+
+        <!-- Zone 2: Live listings grid -->
+        <div class="results-header">
+          <h3>Live listings</h3>
+          <span id="resultCount" class="result-count"></span>
+        </div>
+        <div class="pattern-filters" id="patternFilters">
+          <button class="pill" data-tag="Repeating Block (4x+)">Quad Repeater</button>
+          <button class="pill" data-tag="Ascending Staircase">Staircase ↑</button>
+          <button class="pill" data-tag="Descending Staircase">Staircase ↓</button>
+          <button class="pill" data-tag="420 (Weed Meme)">420</button>
+          <button class="pill" data-tag="1337 (Leet Speak)">1337</button>
+          <button class="pill" data-tag="69 (Meme Number)">69</button>
+          <button class="pill" data-tag="Alternating Sequence">Alternator</button>
+          <button class="pill" id="clearFilters" data-tag="">Clear</button>
+        </div>
+        <div id="results" class="results-grid">
+          <p class="empty-state">Pick a skin above to fetch live listings.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
